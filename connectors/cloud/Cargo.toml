@@ -22,7 +22,7 @@ serde_json.workspace = true
 thiserror.workspace = true
 arrow.workspace = true
 parquet.workspace = true
-object_store = { version = "0.11", default-features = false }
+object_store = { version = "0.13", default-features = false }
 tokio = { workspace = true, features = ["rt-multi-thread"] }
 futures = "0.3"
 bytes = "1"
