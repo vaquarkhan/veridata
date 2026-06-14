@@ -1,65 +1,145 @@
-# veridata-vrp (Python)
+# veridata-recon
 
-Offline verifier for **Verifiable Reconciliation Proofs (VRP v0.1)** — schema validation, Ed25519 signature check, commitment arithmetic, and Merkle inclusion proofs.
+**Verifiable Reconciliation Proofs for Python** — powered by Rust.
 
-Published on PyPI as **`veridata-vrp`** (not `veridata` — that name is taken by an unrelated [pandas data-cleaning package](https://pypi.org/project/VeriData/)).
+> ⚠️ This is *not* the `veridata` pandas-cleaning package. This library provides
+> **cryptographic data pipeline reconciliation** using Merkle trees, Ed25519
+> signatures, and the VRP (Verifiable Reconciliation Proof) format.
 
-This is the reference Python implementation aligned with [VRP v0.1](../../docs/spec/VRP-v0.1.md). Rust bindings (PyO3) are planned for reconcile/build; this package focuses on **verify** and conformance.
+## What It Does
 
-## Install
+`veridata-recon` lets you mathematically prove that data made it from a source
+system to a sink system without:
+
+- **Drops** — records lost in transit
+- **Mutations** — records altered during transfer
+- **Duplicates** — records replicated unexpectedly
+
+It generates cryptographic proofs (VRP documents) that can be verified offline by
+any party with the public key — no access to the original data required.
+
+## Installation
 
 ```bash
-pip install veridata-vrp
+pip install veridata-recon
 ```
 
-From source (monorepo):
-
-```bash
-pip install ./python
-```
-
-## Usage
+## Quick Start
 
 ```python
-import json
-from veridata_vrp import verify_vrp
-from veridata_vrp.schema import load_schema
+import veridata_recon as vr
 
-with open("proof.vrp.json", encoding="utf-8") as f:
-    vrp = json.load(f)
+# Generate a random salt for this reconciliation run
+salt = vr.generate_salt()
 
-outcome = verify_vrp(vrp, pubkey_b64="...")
-print(outcome.outcome, outcome.reason)
+# Your source and sink records (e.g., from Kafka topic and Iceberg table)
+source = [
+    {"order_id": "1001", "item": "widget", "qty": "5", "status": "shipped"},
+    {"order_id": "1002", "item": "gadget", "qty": "3", "status": "pending"},
+    {"order_id": "1003", "item": "gizmo",  "qty": "1", "status": "shipped"},
+]
+
+sink = [
+    {"order_id": "1001", "item": "widget", "qty": "5", "status": "shipped"},
+    {"order_id": "1002", "item": "gadget", "qty": "3", "status": "pending"},
+    {"order_id": "1003", "item": "gizmo",  "qty": "1", "status": "shipped"},
+]
+
+# Reconcile with cryptographic proof
+result = vr.reconcile(
+    source=source,
+    sink=sink,
+    identity_rule="composite:[order_id]",
+    content_fields=["order_id", "item", "qty", "status"],
+    salt=salt,
+)
+
+print(result["verdict"])        # "PASS"
+print(result["matched_count"])  # 3
 ```
 
-CLI:
+## Detecting Issues
 
-```bash
-veridata-vrp-verify path/to/proof.vrp.json --pubkey path/to/key.pub.b64
+```python
+# Source has 3 records, sink is missing one
+sink_missing = source[:2]
+
+result = vr.reconcile(
+    source=source,
+    sink=sink_missing,
+    identity_rule="composite:[order_id]",
+    content_fields=["order_id", "item", "qty", "status"],
+    salt=salt,
+)
+
+print(result["verdict"])      # "FAIL"
+print(len(result["missing"])) # 1 — order_id 1003 dropped
 ```
 
-## Development
+## Key Features
 
-```bash
-pip install -e "./python[dev]"
-pytest python/tests
+### Hashing
+
+```python
+# SHA-256 (default) or BLAKE3
+digest = vr.hash_bytes(b"hello world")
+digest_b3 = vr.hash_bytes(b"hello world", algorithm="blake3")
 ```
 
-## Publish (maintainers)
+### Fingerprinting
 
-```bash
-cd python
-python -m build
-python -m twine upload dist/*
+```python
+fp = vr.fingerprint(
+    record={"order_id": "1001", "amount": "99.99"},
+    identity_rule="composite:[order_id]",
+    content_fields=["order_id", "amount"],
+    salt=salt,
+)
+# Returns: {"id_hash": "ab12...", "content_hash": "cd34...", "fingerprint": "ef56..."}
 ```
 
-Requires PyPI credentials (`TWINE_USERNAME`, `TWINE_PASSWORD` or API token).
+### Key Management
 
-## Name on PyPI
+```python
+# Generate a new Ed25519 key pair
+keys = vr.generate_keypair()
+print(keys["public_key"])   # base64-encoded
+print(keys["private_key"])  # base64-encoded — keep secret!
 
-| Name | Owner | What it does |
-|------|-------|--------------|
-| [`veridata`](https://pypi.org/project/VeriData/) | Third party | pandas DataFrame cleaning / validation |
-| **`veridata-vrp`** | This repo | Cryptographic VRP offline verifier |
+# Reload from private key
+keys2 = vr.keypair_from_private(keys["private_key"])
+assert keys2["public_key"] == keys["public_key"]
+```
 
-The GitHub product and Rust CLI remain **`veridata`**.
+### Proof Verification
+
+```python
+# Verify a .vrp.json proof file offline
+outcome = vr.verify_proof("path/to/proof.vrp.json", public_key_b64)
+# Returns: "PASS", "FAIL", or "UNVERIFIED"
+```
+
+## Use Cases
+
+- **Data Pipeline Integrity**: Prove Kafka→Iceberg pipelines don't lose data
+- **Regulatory Compliance**: Cryptographic evidence of data completeness
+- **CI/CD Gates**: Fail builds if reconciliation doesn't pass
+- **Cross-Team Trust**: Share proofs without sharing raw data
+- **Audit Trails**: Chain proofs for continuous monitoring
+
+## How It Works
+
+1. **Fingerprint** each record using salted, domain-separated hashing
+2. **Reconcile** source vs sink fingerprint sets
+3. **Produce a verdict**: PASS, FAIL, or UNVERIFIED
+4. **Generate Merkle proofs** for missing records (offline verifiable)
+5. **Sign** the entire proof with Ed25519
+
+## Performance
+
+Built on Rust with zero-copy where possible. Handles millions of records
+efficiently thanks to the underlying `veridata-core` engine.
+
+## License
+
+Apache-2.0

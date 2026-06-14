@@ -1,0 +1,17 @@
+[package]
+name = "veridata-recon-py"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Vaquar Khan"]
+description = "Python bindings for veridata — Verifiable Reconciliation Proofs"
+
+[lib]
+name = "veridata_recon"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"] }
+veridata-core = { path = "../core" }
+veridata-proof = { path = "../proof" }
+hex = "0.4"

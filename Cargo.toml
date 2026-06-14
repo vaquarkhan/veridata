@@ -10,6 +10,7 @@ members = [
     "connectors/cloud",
     "e2e",
     "cli",
+    "python",
 ]
 default-members = ["core", "proof", "spi", "connectors/kafka", "connectors/iceberg", "cli"]
 
