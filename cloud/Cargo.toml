@@ -29,7 +29,7 @@ hex = { workspace = true }
 aws-sdk-kms = { version = "1", optional = true }
 aws-config = { version = "1", optional = true }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"], optional = true }
-jsonwebtoken = { version = "9", optional = true }
+jsonwebtoken = { version = "10", optional = true }
 azure_security_keyvault_keys = { version = "0.6", optional = true }
 azure_identity = { version = "0.21", optional = true }
 
