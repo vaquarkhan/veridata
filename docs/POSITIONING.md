@@ -32,7 +32,7 @@ Veridata produces a **signed, third-party-verifiable receipt** that, over a defi
 | “10M rows mathematically proved out of the box” | **Mechanism scales in principle**; v0.1 is demo-scale; billion-row needs warehouse SQL pushdown + cloud path |
 | “Zero-trust pipeline” (inline gate on every write) | **Philosophy, not product** - you integrate the gate; we ship offline verify + CLI |
 | “Automated remediation, DLQ, idempotent replay” | **Not implemented** - we **detect and prove** faults; replay/DLQ is your orchestrator or a future integration |
-| "Published on crates.io / PyPI / Docker Hub" | **PyPI published**: [`veridata-recon`](https://pypi.org/project/veridata-recon/) 0.1.0 (`pip install veridata-recon`). Not `veridata` ([name taken](https://pypi.org/project/VeriData/) by unrelated pandas cleaner). crates.io + Docker not yet |
+| "Published on crates.io / PyPI / Docker Hub" | **PyPI published**: [`veridata-recon`](https://pypi.org/project/veridata-recon/) 0.1.1 (`pip install veridata-recon`). Not `veridata` ([name taken](https://pypi.org/project/VeriData/) by unrelated pandas cleaner). crates.io + Docker not yet |
 | “Real cloud KMS signing” | **AWS/GCP/Azure SDK signers** in `veridata-cloud`; file-backed stand-in still default |
 
 ## How architects should describe it

@@ -2,6 +2,14 @@
 
 All notable changes to veridata. **Author:** Vaquar Khan.
 
+## [0.1.1] - 2026-08-26
+
+### Python / docs
+- Bump `veridata-recon` to **0.1.1** for PyPI re-release
+- README PyPI badges point at `veridata-recon` (correct package name)
+- Remove em dashes from docs; add architecture diagrams
+- Align POSITIONING / ROADMAP with published PyPI status
+
 ## [0.1.0] - 2026-06-07
 
 ### P0 - Specification
@@ -28,7 +36,7 @@ All notable changes to veridata. **Author:** Vaquar Khan.
 - Developer testing guide + 100% coverage gate (CI)
 
 ### P4 - Python (PyPI)
-- `veridata-recon` package on PyPI: `pip install veridata-recon` (0.1.0)
+- `veridata-recon` package on PyPI: `pip install veridata-recon`
 - PyO3 bindings: reconcile, fingerprint, hash, keygen, verify_proof
 - PyPI name avoids conflict with unrelated [VeriData](https://pypi.org/project/VeriData/) pandas cleaner
 - GitHub Actions publish workflow (`.github/workflows/publish.yml`) on `python-v*` tags
@@ -41,4 +49,5 @@ All notable changes to veridata. **Author:** Vaquar Khan.
 - CLI connector factory + extended `recon.yaml` (`kms_provider`, `store.kind`, cloud source/sink types)
 - Build: `cargo build -p veridata-cli --features cloud`
 
+[0.1.1]: https://github.com/vaquarkhan/veridata/releases/tag/python-v0.1.1
 [0.1.0]: https://github.com/vaquarkhan/veridata

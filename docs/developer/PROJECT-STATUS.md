@@ -66,7 +66,7 @@ See [ROADMAP.md](ROADMAP.md) for detail:
 - Object-store proof stores (S3, GCS, ADLS)
 - Cloud KMS SDKs (vs file-backed stub)
 - Warehouse **SQL** pushdown (BigQuery, Spark)
-- Publishing: **PyPI [`veridata-recon`](https://pypi.org/project/veridata-recon/) 0.1.0 published**; crates.io, GitHub Releases, Docker still open
+- Publishing: **PyPI [`veridata-recon`](https://pypi.org/project/veridata-recon/) 0.1.1**; crates.io, GitHub Releases, Docker still open
 - P5 breadth (multi-hop, transform-aware, transparency log, …)
 
 ---

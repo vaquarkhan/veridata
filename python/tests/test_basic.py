@@ -4,7 +4,7 @@ import veridata_recon as vr
 
 
 def test_version():
-    assert vr.__version__ == "0.1.0"
+    assert vr.__version__ == "0.1.1"
 
 
 def test_generate_salt():

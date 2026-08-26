@@ -8,7 +8,7 @@
 | [TESTING.md](TESTING.md) | Run tests, CI gates, 100% coverage, Windows linker notes |
 | [COVERAGE-CHECKLIST.md](COVERAGE-CHECKLIST.md) | Per-module 100% coverage checklist |
 | [../connectors/README.md](../connectors/README.md) | Kafka → Iceberg SPI connectors |
-| [../../python/README.md](../../python/README.md) | PyPI package - `pip install veridata-recon` (published 0.1.0) |
+| [../../python/README.md](../../python/README.md) | PyPI package - `pip install veridata-recon` (published 0.1.1) |
 
 ## Git hooks (no Cursor attribution)
 

@@ -311,6 +311,6 @@ fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(keypair_from_private, m)?)?;
     m.add_function(wrap_pyfunction!(verify_proof, m)?)?;
     m.add_function(wrap_pyfunction!(generate_salt, m)?)?;
-    m.add("__version__", "0.1.0")?;
+    m.add("__version__", "0.1.1")?;
     Ok(())
 }

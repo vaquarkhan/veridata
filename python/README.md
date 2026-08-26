@@ -33,7 +33,7 @@ any party with the public key - no access to the original data required.
 pip install veridata-recon
 ```
 
-Current version on PyPI: **0.1.0**.
+Current version on PyPI: **0.1.1**.
 
 ## Quick Start
 

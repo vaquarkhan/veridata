@@ -22,7 +22,7 @@
 
 ## Install (PyPI)
 
-Published package: **[`veridata-recon`](https://pypi.org/project/veridata-recon/)** (current: **0.1.0**).
+Published package: **[`veridata-recon`](https://pypi.org/project/veridata-recon/)** (current: **0.1.1**).
 
 > Name note: `veridata` on PyPI is an unrelated pandas cleaner. Use **`veridata-recon`**.
 

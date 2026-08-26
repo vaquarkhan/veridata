@@ -7,7 +7,7 @@ P0-P3 and P4 cloud connectors/KMS are implemented. Remaining P4 items are distri
 | Item | Status | Notes |
 |------|--------|-------|
 | **Dependabot** | Enabled | Weekly PRs for Cargo, `python/` pip, and GitHub Actions |
-| **PyPI (`veridata-recon`)** | **Published** 0.1.0 | https://pypi.org/project/veridata-recon/ - name avoids conflict with [VeriData](https://pypi.org/project/VeriData/) pandas package |
+| **PyPI (`veridata-recon`)** | **Published** 0.1.1 | https://pypi.org/project/veridata-recon/ - name avoids conflict with [VeriData](https://pypi.org/project/VeriData/) pandas package |
 | **crates.io publish** | Not done | `veridata-core`, `veridata-proof`, `veridata-cli` metadata + release workflow |
 | **GitHub binary releases** | Not done | Multi-OS static `veridata` binaries (no Docker required) |
 | **Optional Docker image** | Not done | Secondary channel only |
