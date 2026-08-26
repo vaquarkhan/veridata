@@ -5,7 +5,7 @@ build-backend = "maturin"
 [project]
 name = "veridata-recon"
 version = "0.1.0"
-description = "Verifiable Reconciliation Proofs — cryptographic data pipeline integrity verification"
+description = "Verifiable Reconciliation Proofs - cryptographic data pipeline integrity verification"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Vaquar Khan" }]

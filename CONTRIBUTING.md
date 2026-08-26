@@ -6,8 +6,8 @@ Thank you for contributing to veridata.
 
 ## Before you start
 
-1. Read [docs/spec/VRP-v0.1.md](docs/spec/VRP-v0.1.md) — the spec wins over code.
-2. Read [docs/developer/TESTING.md](docs/developer/TESTING.md) — test-first, mandatory gates.
+1. Read [docs/spec/VRP-v0.1.md](docs/spec/VRP-v0.1.md) - the spec wins over code.
+2. Read [docs/developer/TESTING.md](docs/developer/TESTING.md) - test-first, mandatory gates.
 3. Install git hooks (blocks vendor attribution in commits):
 
 ```bash
@@ -42,7 +42,7 @@ python conformance/validate_p0.py
 | `connectors/*` | Kafka, Iceberg |
 | `cli` | Operator commands |
 
-Connectors depend on `spi` + `core` only — never on `proof`.
+Connectors depend on `spi` + `core` only - never on `proof`.
 
 ## Questions
 

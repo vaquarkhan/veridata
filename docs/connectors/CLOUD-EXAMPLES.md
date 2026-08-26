@@ -1,6 +1,6 @@
 # P4 cloud connector examples (require `cargo build -p veridata-cli --features cloud`)
 
-## AWS — MSK + Iceberg-on-S3 + AWS KMS + S3 proof store
+## AWS - MSK + Iceberg-on-S3 + AWS KMS + S3 proof store
 
 ```yaml
 producer: veridata/0.1.0
@@ -38,7 +38,7 @@ store:
   proofs_dir: .veridata/proofs
 ```
 
-## GCP — Pub/Sub + BigQuery SQL pushdown + Cloud KMS + GCS proofs
+## GCP - Pub/Sub + BigQuery SQL pushdown + Cloud KMS + GCS proofs
 
 ```yaml
 source:
@@ -65,7 +65,7 @@ store:
   prefix: vrp/
 ```
 
-## Azure — Event Hubs + Delta-on-ADLS + Key Vault
+## Azure - Event Hubs + Delta-on-ADLS + Key Vault
 
 ```yaml
 source:
@@ -73,7 +73,7 @@ source:
   topic: orders
   connection_string: "Endpoint=sb://....servicebus.windows.net/;..."
 sink:
-  type: iceberg_s3   # ADLS via abfs — use warehouse_uri with azure store config
+  type: iceberg_s3   # ADLS via abfs - use warehouse_uri with azure store config
   warehouse_uri: s3://container@account.dfs.core.windows.net/delta/orders
   table: orders
 crypto:
@@ -87,7 +87,7 @@ store:
   prefix: vrp/
 ```
 
-## Databricks — Delta / Unity Catalog
+## Databricks - Delta / Unity Catalog
 
 ```yaml
 sink:

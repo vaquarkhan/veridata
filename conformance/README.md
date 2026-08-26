@@ -23,8 +23,8 @@ python conformance/validate_p0.py
 
 ## Test public key
 
-`test-key.pub.b64` — Ed25519 public key (deterministic P0 test key only).
+`test-key.pub.b64` - Ed25519 public key (deterministic P0 test key only).
 
 ## Schema
 
-`vrp-0.1.schema.json` — JSON Schema draft 2020-12 for structural validation.
+`vrp-0.1.schema.json` - JSON Schema draft 2020-12 for structural validation.

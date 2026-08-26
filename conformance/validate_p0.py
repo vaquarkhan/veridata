@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 P0 validation: JSON Schema check + reference verify for conformance vectors.
-Uses the `veridata-vrp` PyPI package (install with `pip install -e python`).
+Uses the Python reference verifier in this directory (or `pip install veridata-recon` for the published package).
 """
 from __future__ import annotations
 

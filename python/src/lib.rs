@@ -298,7 +298,7 @@ fn generate_salt() -> PyResult<String> {
 
 // ─── Module ─────────────────────────────────────────────────────────────────
 
-/// veridata_recon — Verifiable Reconciliation Proofs for Python
+/// veridata_recon - Verifiable Reconciliation Proofs for Python
 ///
 /// High-performance Rust-powered library for data pipeline reconciliation
 /// with cryptographic proof generation and verification.

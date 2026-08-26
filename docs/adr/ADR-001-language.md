@@ -11,10 +11,10 @@ veridata requires a deterministic core engine, a single static offline verifier 
 
 Use **Rust** (edition 2021, MSRV aligned with stable toolchain) for:
 
-- `core/` — pure reconciliation engine (no I/O)
-- `proof/` — VRP build, sign, verify, chain, store
-- `cli/` — operator-facing binary
-- `connectors/` — reference Kafka and Iceberg implementations (P2+)
+- `core/` - pure reconciliation engine (no I/O)
+- `proof/` - VRP build, sign, verify, chain, store
+- `cli/` - operator-facing binary
+- `connectors/` - reference Kafka and Iceberg implementations (P2+)
 
 ## Consequences
 

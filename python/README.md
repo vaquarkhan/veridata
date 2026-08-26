@@ -1,8 +1,13 @@
 # veridata-recon
 
-**Verifiable Reconciliation Proofs for Python** — powered by Rust.
+[![PyPI](https://img.shields.io/pypi/v/veridata-recon.svg)](https://pypi.org/project/veridata-recon/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/veridata-recon.svg)](https://pypi.org/project/veridata-recon/)
+[![Python versions](https://img.shields.io/pypi/pyversions/veridata-recon.svg)](https://pypi.org/project/veridata-recon/)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](../LICENSE)
 
-> ⚠️ This is *not* the `veridata` pandas-cleaning package. This library provides
+**Verifiable Reconciliation Proofs for Python** - powered by Rust.
+
+> This is *not* the `veridata` pandas-cleaning package. This library provides
 > **cryptographic data pipeline reconciliation** using Merkle trees, Ed25519
 > signatures, and the VRP (Verifiable Reconciliation Proof) format.
 
@@ -11,18 +16,24 @@
 `veridata-recon` lets you mathematically prove that data made it from a source
 system to a sink system without:
 
-- **Drops** — records lost in transit
-- **Mutations** — records altered during transfer
-- **Duplicates** — records replicated unexpectedly
+- **Drops** - records lost in transit
+- **Mutations** - records altered during transfer
+- **Duplicates** - records replicated unexpectedly
 
 It generates cryptographic proofs (VRP documents) that can be verified offline by
-any party with the public key — no access to the original data required.
+any party with the public key - no access to the original data required.
+
+<p align="center">
+  <img src="../docs/assets/vrp-pipeline-flow.png" alt="VRP pipeline flow" width="720">
+</p>
 
 ## Installation
 
 ```bash
 pip install veridata-recon
 ```
+
+Current version on PyPI: **0.1.0**.
 
 ## Quick Start
 
@@ -73,7 +84,7 @@ result = vr.reconcile(
 )
 
 print(result["verdict"])      # "FAIL"
-print(len(result["missing"])) # 1 — order_id 1003 dropped
+print(len(result["missing"])) # 1 - order_id 1003 dropped
 ```
 
 ## Key Features
@@ -104,7 +115,7 @@ fp = vr.fingerprint(
 # Generate a new Ed25519 key pair
 keys = vr.generate_keypair()
 print(keys["public_key"])   # base64-encoded
-print(keys["private_key"])  # base64-encoded — keep secret!
+print(keys["private_key"])  # base64-encoded - keep secret!
 
 # Reload from private key
 keys2 = vr.keypair_from_private(keys["private_key"])
@@ -121,7 +132,7 @@ outcome = vr.verify_proof("path/to/proof.vrp.json", public_key_b64)
 
 ## Use Cases
 
-- **Data Pipeline Integrity**: Prove Kafka→Iceberg pipelines don't lose data
+- **Data Pipeline Integrity**: Prove Kafka->Iceberg pipelines don't lose data
 - **Regulatory Compliance**: Cryptographic evidence of data completeness
 - **CI/CD Gates**: Fail builds if reconciliation doesn't pass
 - **Cross-Team Trust**: Share proofs without sharing raw data

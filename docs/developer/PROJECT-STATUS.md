@@ -1,10 +1,10 @@
-# Project status — verified vs outstanding
+# Project status - verified vs outstanding
 
-Last updated for `main` (P0–P3 complete; positioning aligned in `docs/POSITIONING.md`).
+Last updated for `main` (P0-P3 complete; positioning aligned in `docs/POSITIONING.md`).
 
 ## Net assessment
 
-The **proof engine and v1 scope (P0–P3)** are in solid shape. Credibility-critical bugs are closed: per-proof random salt, Merkle inclusion verification, commitment structure checks, multiset reconciliation, and CLI/demo path integrity.
+The **proof engine and v1 scope (P0-P3)** are in solid shape. Credibility-critical bugs are closed: per-proof random salt, Merkle inclusion verification, commitment structure checks, multiset reconciliation, and CLI/demo path integrity.
 
 The **“runs on real clouds + published”** gap is the major remaining work. That is tracked in [ROADMAP.md](ROADMAP.md) (cloud connectors, cloud KMS SDKs, warehouse SQL pushdown, distribution). Implementation has **not** started beyond design and file-backed stand-ins.
 
@@ -16,7 +16,7 @@ These run on **Python + JSON only** (no `cargo` required):
 
 | Check | Command | Expected |
 |-------|---------|----------|
-| P0 conformance (5 vectors) | `python conformance/validate_p0.py` | 5/5 pass — schema + reference verify |
+| P0 conformance (5 vectors) | `python conformance/validate_p0.py` | 5/5 pass - schema + reference verify |
 | Vector regeneration | `python conformance/generate_vectors.py` | Writes `conformance/*.vrp.json` |
 
 The Python validator now mirrors Rust verify for: signature, `proof_id`, verdict, **commitment arithmetic**, and **Merkle inclusion proofs**.
@@ -66,7 +66,7 @@ See [ROADMAP.md](ROADMAP.md) for detail:
 - Object-store proof stores (S3, GCS, ADLS)
 - Cloud KMS SDKs (vs file-backed stub)
 - Warehouse **SQL** pushdown (BigQuery, Spark)
-- Publishing (crates.io, GitHub Releases, optional Docker) — **PyPI `veridata-vrp`** ready in `python/`
+- Publishing: **PyPI [`veridata-recon`](https://pypi.org/project/veridata-recon/) 0.1.0 published**; crates.io, GitHub Releases, Docker still open
 - P5 breadth (multi-hop, transform-aware, transparency log, …)
 
 ---
@@ -79,5 +79,5 @@ See [ROADMAP.md](ROADMAP.md) for detail:
 | **P1** | Core + offline verifier | Complete |
 | **P2** | Kafka → Iceberg SPI + E2E | Complete (memory Kafka + filesystem Iceberg) |
 | **P3** | CLI, metrics, `--check`, demo | Complete |
-| **P4** | Distribution + adoption | **Not done** — see ROADMAP |
-| **P5** | Connector breadth + advanced features | **Not done** — see ROADMAP |
+| **P4** | Distribution + adoption | **Partial** - PyPI + cloud connectors done; crates.io/releases open |
+| **P5** | Connector breadth + advanced features | **Not done** - see ROADMAP |

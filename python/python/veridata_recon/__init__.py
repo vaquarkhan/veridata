@@ -1,5 +1,5 @@
 """
-veridata-recon — Verifiable Reconciliation Proofs for Python
+veridata-recon - Verifiable Reconciliation Proofs for Python
 
 High-performance Rust-powered library for data pipeline reconciliation
 with cryptographic proof generation and verification.
@@ -69,7 +69,7 @@ def reconcile(
         identity_rule: Identity rule, e.g. "composite:[order_id,line_id]".
         content_fields: Field names to include in the content hash.
         salt: 32-byte random salt as hex (use generate_salt()).
-        algorithm: Hash algorithm — "sha256" (default) or "blake3".
+        algorithm: Hash algorithm - "sha256" (default) or "blake3".
         max_drops: Number of tolerable missing records before FAIL.
         max_mutations: Number of tolerable mutated records before FAIL.
         allow_duplicates: If True, sink duplicates don't cause FAIL.

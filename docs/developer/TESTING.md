@@ -19,7 +19,7 @@ python conformance/validate_p0.py
 # E2E Kafka → Iceberg via SPI
 cargo test -p veridata-e2e
 
-# Coverage report (requires cargo-llvm-cov — see below)
+# Coverage report (requires cargo-llvm-cov - see below)
 ./scripts/run-coverage.sh          # Linux/macOS
 powershell -File scripts/run-coverage.ps1   # Windows
 ```
@@ -34,7 +34,7 @@ veridata is **test-first** (see acceptance criteria in the VRP spec and ADRs):
 2. No feature is done until its AC tests are green.
 3. Mandatory CI gates: determinism, tamper, honesty, privacy, architecture, conformance, coverage.
 
-**Honesty rule:** never emit `PASS` when verification is incomplete — tests must assert `UNVERIFIED` with a reason where applicable.
+**Honesty rule:** never emit `PASS` when verification is incomplete - tests must assert `UNVERIFIED` with a reason where applicable.
 
 ---
 
@@ -70,7 +70,7 @@ veridata is **test-first** (see acceptance criteria in the VRP spec and ADRs):
 
 Tests are named after AC IDs from the build spec. Use this table to find what to run when changing a module.
 
-### Core — identity & hashing (`veridata-core`)
+### Core - identity & hashing (`veridata-core`)
 
 | AC ID | Feature | Test location |
 |-------|---------|---------------|
@@ -78,44 +78,44 @@ Tests are named after AC IDs from the build spec. Use this table to find what to
 | AC-A1.2 | Composite order matters | `identity.rs`, `canon.rs` |
 | AC-A1.3 | Missing field fails | `identity.rs` |
 | AC-A1.4 | Null per policy | `identity.rs` |
-| AC-A2.1–A2.3 | Content hashing | `core/src/testutil.rs` |
-| AC-A3.1–A3.5 | Canonicalization | `core/src/canon.rs` |
-| AC-A5.1–A5.2 | Salted privacy | `testutil.rs` |
-| AC-A8.1–A8.2 | Pluggable hash | `core/src/hash.rs` |
-| AC-B1.1–B1.2 | Multiset reconcile | `core/src/recon.rs` |
-| AC-B2.1–B2.2 | Drop detection | `recon.rs` |
+| AC-A2.1-A2.3 | Content hashing | `core/src/testutil.rs` |
+| AC-A3.1-A3.5 | Canonicalization | `core/src/canon.rs` |
+| AC-A5.1-A5.2 | Salted privacy | `testutil.rs` |
+| AC-A8.1-A8.2 | Pluggable hash | `core/src/hash.rs` |
+| AC-B1.1-B1.2 | Multiset reconcile | `core/src/recon.rs` |
+| AC-B2.1-B2.2 | Drop detection | `recon.rs` |
 | AC-B3.1 | Duplicate detection | `recon.rs` |
 | AC-B4.1 | Mutation detection | `recon.rs` |
-| AC-B5.1–B5.3 | Sorted Merkle | `hash.rs` |
-| AC-B11.1–B11.3 | Policy verdict | `recon.rs` |
-| — | Fault matrix | `testutil.rs` |
-| — | Property: clean/drop | `core/tests/proptest_recon.rs` |
+| AC-B5.1-B5.3 | Sorted Merkle | `hash.rs` |
+| AC-B11.1-B11.3 | Policy verdict | `recon.rs` |
+| - | Fault matrix | `testutil.rs` |
+| - | Property: clean/drop | `core/tests/proptest_recon.rs` |
 
-### Proof — VRP build & verify (`veridata-proof`)
+### Proof - VRP build & verify (`veridata-proof`)
 
 | AC ID | Feature | Test location |
 |-------|---------|---------------|
-| AC-C1.1–C1.2 | VRP builder + determinism | `proof/tests/p1_gates.rs` |
+| AC-C1.1-C1.2 | VRP builder + determinism | `proof/tests/p1_gates.rs` |
 | AC-C2.1 | Hash chain | `p1_gates.rs` |
-| AC-C3.1–C3.2 | Signing | `p1_gates.rs` |
-| AC-C4.1–C4.3 | Offline verifier | `p1_gates.rs` |
+| AC-C3.1-C3.2 | Signing | `p1_gates.rs` |
+| AC-C4.1-C4.3 | Offline verifier | `p1_gates.rs` |
 | AC-C5.1 | Inclusion proofs | `p1_gates.rs` |
-| — | Tamper gate | `p1_gates.rs` |
-| — | Privacy gate | `p1_gates.rs` |
-| — | Honesty gate | `p1_gates.rs` |
-| — | Conformance vectors | `p1_gates.rs` |
-| — | JCS canonical JSON | `proof/src/format/jcs.rs` |
+| - | Tamper gate | `p1_gates.rs` |
+| - | Privacy gate | `p1_gates.rs` |
+| - | Honesty gate | `p1_gates.rs` |
+| - | Conformance vectors | `p1_gates.rs` |
+| - | JCS canonical JSON | `proof/src/format/jcs.rs` |
 
-### Connectors — SPI path (P2)
+### Connectors - SPI path (P2)
 
 | AC ID | Feature | Test location |
 |-------|---------|---------------|
 | AC-A4.1 | Kafka offset reproducible | `connectors/kafka/src/memory.rs` |
 | AC-A4.2 | Iceberg snapshot reproducible | `connectors/iceberg/src/connector.rs` |
 | AC-A7.1 | Schema drift | `spi/src/schema.rs` |
-| AC-D1.1–D1.2 | SPI-only connectors | `kafka/connector.rs`, `iceberg/connector.rs`, `e2e/` |
-| AC-D4.1–D4.2 | Pushdown hashing | `iceberg/connector.rs` |
-| — | E2E clean/drop/dup/mutation | `e2e/tests/spi_kafka_iceberg.rs` |
+| AC-D1.1-D1.2 | SPI-only connectors | `kafka/connector.rs`, `iceberg/connector.rs`, `e2e/` |
+| AC-D4.1-D4.2 | Pushdown hashing | `iceberg/connector.rs` |
+| - | E2E clean/drop/dup/mutation | `e2e/tests/spi_kafka_iceberg.rs` |
 
 ---
 
@@ -142,7 +142,7 @@ powershell -File scripts/run-all-gates.ps1
 
 ---
 
-## 100% coverage — setup
+## 100% coverage - setup
 
 Coverage uses **[cargo-llvm-cov](https://github.com/taiki-e/cargo-llvm-cov)** (LLVM source-based, works on Linux CI and locally).
 
@@ -200,8 +200,8 @@ Per build spec §11:
 ### Read the report
 
 1. Open `target/llvm-cov/html/index.html`.
-2. Red lines = never executed — add a unit test that hits that branch.
-3. Yellow = partial branch coverage — add tests for `else` paths and error cases.
+2. Red lines = never executed - add a unit test that hits that branch.
+3. Yellow = partial branch coverage - add tests for `else` paths and error cases.
 
 ### Fail CI if below 100%
 
@@ -222,7 +222,7 @@ cargo llvm-cov \
 
 Example: add a new tolerance rule `max_late_arrivals` (hypothetical).
 
-### Step 1 — Write the failing test
+### Step 1 - Write the failing test
 
 In `core/src/recon.rs` `mod tests`:
 
@@ -243,11 +243,11 @@ cargo test -p veridata-core ac_b11_4 -- --nocapture
 
 Expect **FAIL** (not implemented yet).
 
-### Step 2 — Implement minimal code
+### Step 2 - Implement minimal code
 
 Add logic in `derive_verdict` until the test passes.
 
-### Step 3 — Extend proof layer if VRP fields change
+### Step 3 - Extend proof layer if VRP fields change
 
 If the VRP JSON shape changes:
 
@@ -256,7 +256,7 @@ If the VRP JSON shape changes:
 3. Add/adjust test in `proof/tests/p1_gates.rs`.
 4. Regenerate vectors if needed: `python conformance/generate_vectors.py`.
 
-### Step 4 — Check coverage
+### Step 4 - Check coverage
 
 ```bash
 ./scripts/run-coverage.sh
@@ -264,7 +264,7 @@ If the VRP JSON shape changes:
 
 Ensure new lines in `core/` and `proof/` are green.
 
-### Step 5 — Run full gates
+### Step 5 - Run full gates
 
 ```bash
 ./scripts/run-all-gates.sh
@@ -297,7 +297,7 @@ cargo test -p veridata-proof ac_c4_1_valid_conformance_passes -- --nocapture
 If Rust verifier fails but Python passes:
 
 - Compare JCS signing bytes (`proof/src/format/jcs.rs` vs `conformance/validate_p0.py`).
-- Spec wins — fix Rust or update spec deliberately with a note.
+- Spec wins - fix Rust or update spec deliberately with a note.
 
 ---
 
@@ -331,7 +331,7 @@ Enables fault-matrix tests without real Kafka/Iceberg.
 
 ## Related docs
 
-- [Coverage checklist](COVERAGE-CHECKLIST.md) — per-module 100% targets
+- [Coverage checklist](COVERAGE-CHECKLIST.md) - per-module 100% targets
 - [VRP v0.1 spec](../spec/VRP-v0.1.md)
 - [Conformance vectors](../../conformance/README.md)
 - [Connector guide](../connectors/README.md)

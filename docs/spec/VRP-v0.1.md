@@ -28,7 +28,7 @@ A VRP is a signed document that attests:
 
 ## 2. Document structure
 
-Interchange encoding is **canonical JSON** (signing) or **CBOR** (wire/storage). Both MUST map to the same logical fields. Field names below use JSON camelCase where noted; hex fields are lowercase hex strings; binary fields in JSON use base64 (standard, no padding optional — implementations MUST accept unpadded base64).
+Interchange encoding is **canonical JSON** (signing) or **CBOR** (wire/storage). Both MUST map to the same logical fields. Field names below use JSON camelCase where noted; hex fields are lowercase hex strings; binary fields in JSON use base64 (standard, no padding optional - implementations MUST accept unpadded base64).
 
 ```json
 {
@@ -107,7 +107,7 @@ Interchange encoding is **canonical JSON** (signing) or **CBOR** (wire/storage).
 | `chain` | object | yes | `prev_proof_hash`: hex or null |
 | `signature` | object | yes | Ed25519 signature (§7) |
 
-**Commitment:** `{ "count": u64, "merkle_root": hex32 }` — count is multiset cardinality (sum of multiplicities); root is sorted Merkle over leaf hashes (§8).
+**Commitment:** `{ "count": u64, "merkle_root": hex32 }` - count is multiset cardinality (sum of multiplicities); root is sorted Merkle over leaf hashes (§8).
 
 **Verdict:** `PASS` | `FAIL` | `UNVERIFIED`. If `UNVERIFIED`, `unverified_reason` MUST be a non-empty string.
 
@@ -140,13 +140,13 @@ Records are maps `field_name → value` where values are: null, bool, string, de
 ### 4.2 Rules
 
 1. **Field order:** Fields sorted lexicographically by UTF-8 field name. Only fields in the selected set (content) or identity rule (identity) are included.
-2. **Null:** Encoded as the configured `null_token` (default U+0000) wrapped as JSON string content in canon stream: `\x00` → bytes `0x00 0x00` (token length-prefixed — see §4.5).
+2. **Null:** Encoded as the configured `null_token` (default U+0000) wrapped as JSON string content in canon stream: `\x00` → bytes `0x00 0x00` (token length-prefixed - see §4.5).
 3. **Empty string:** Distinct from null; encoded as length-prefixed UTF-8 with length 0.
 4. **Strings:** Unicode NFC normalization, then UTF-8 bytes.
 5. **Decimals:** Parse to rational, scale to `decimal_scale` (default 6) using half-away-from-zero, emit ASCII `[-]?digits.digits` without exponent.
 6. **Timestamps:** Parse RFC3339, convert to UTC, truncate to `timestamp_precision` (`micros` = 6 fractional digits). Emit `YYYY-MM-DDTHH:MM:SS.ffffffZ`.
 7. **Booleans:** `true` → `0x01`, `false` → `0x00` as single-byte typed values.
-8. **Arrays:** Default **list** semantics — order preserved, each element canon-encoded with type tag. If `array_as_set: true`, sort canon bytes of each element lexicographically before concatenation.
+8. **Arrays:** Default **list** semantics - order preserved, each element canon-encoded with type tag. If `array_as_set: true`, sort canon bytes of each element lexicographically before concatenation.
 9. **Nested maps:** Recurse with same rules; emit map marker, field count, then ordered fields.
 
 ### 4.3 Type tags (domain separation inside canon stream)
@@ -291,7 +291,7 @@ Verification failure → document invalid (verify returns FAIL).
 
 ### 7.3 Proof ID
 
-`proof_id = hex(SHA256(signing_payload_bytes))` — signing payload excludes `created_at`, `signature`, and `proof_id`.
+`proof_id = hex(SHA256(signing_payload_bytes))` - signing payload excludes `created_at`, `signature`, and `proof_id`.
 
 ### 7.4 Chain
 
@@ -303,7 +303,7 @@ Verification failure → document invalid (verify returns FAIL).
 
 Leaves: one per fingerprint, leaf hash = `H(0x00 || fp)`.
 
-1. Sort leaves by lexicographic order of `fp` bytes (tie-break: not applicable — fp is unique per id+content).
+1. Sort leaves by lexicographic order of `fp` bytes (tie-break: not applicable - fp is unique per id+content).
 2. Build binary tree bottom-up; odd leaf duplicated at each level.
 3. Empty set: root = `H(0x00 || zero32)` where `zero32` is 32 zero bytes.
 
@@ -402,7 +402,7 @@ Each vector has sibling `.expected.json` consumed by CI.
 ## 12. Security considerations
 
 - Salt MUST be 32 cryptographically random bytes per proof.
-- Without salt, id hashes may be vulnerable to dictionary attack — verifiers MUST reject missing/short salt.
+- Without salt, id hashes may be vulnerable to dictionary attack - verifiers MUST reject missing/short salt.
 - Signing keys MUST be protected; verifiers trust only configured public keys.
 - Proofs attest connector faithfulness; malicious connectors can lie. Third-party verification validates internal consistency and signature, not live database state.
 

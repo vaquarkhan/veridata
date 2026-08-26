@@ -1,4 +1,4 @@
-# Coverage checklist — `veridata-core` + `veridata-proof`
+# Coverage checklist - `veridata-core` + `veridata-proof`
 
 Use this checklist with the HTML report from `./scripts/run-coverage.sh`. Every **production** line in the modules below must be green (100% line coverage).
 
@@ -14,7 +14,7 @@ Use this checklist with the HTML report from `./scripts/run-coverage.sh`. Every 
 | Identity | `core/src/identity.rs` | Single/composite keys, null policy | `ac_a1_*` |
 | Canon | `core/src/canon.rs` | JCS-like canonical bytes | `ac_a3_*` |
 | Hash | `core/src/hash.rs` | SHA-256 tags, Merkle tree | `ac_a8_*`, `ac_b5_*` |
-| Recon | `core/src/recon.rs` | Multiset reconcile, verdict | `ac_b1_*`–`ac_b11_*` |
+| Recon | `core/src/recon.rs` | Multiset reconcile, verdict | `ac_b1_*`-`ac_b11_*` |
 | Error paths | all above | `Err` branches, invalid input | Add `#[test]` per uncovered line |
 
 ### Common gaps to watch
@@ -33,9 +33,9 @@ Use this checklist with the HTML report from `./scripts/run-coverage.sh`. Every 
 | Format | `proof/src/format/mod.rs`, `types.rs`, `error.rs` | VRP struct, serde, errors | `p1_gates.rs` |
 | JCS | `proof/src/format/jcs.rs` | Signing payload bytes | `jcs.rs` unit test |
 | Sign | `proof/src/sign/mod.rs` | Ed25519 sign | `ac_c3_*` |
-| **Verify** | `proof/src/verify/mod.rs` | **Priority — full offline verify** | `ac_c4_*`, tamper gate |
+| **Verify** | `proof/src/verify/mod.rs` | **Priority - full offline verify** | `ac_c4_*`, tamper gate |
 
-### Verify module — branch checklist
+### Verify module - branch checklist
 
 Ensure tests exist for each path in the verify pseudocode ([VRP-v0.1.md](../spec/VRP-v0.1.md)):
 
