@@ -11,6 +11,15 @@ python -c "import veridata_recon as vr; print(vr.__version__)"
 
 You should see a version such as `0.1.1`.
 
+Runnable scripts (clone the repo, then):
+
+```bash
+python examples/python/01_basic_pass_fail.py
+python examples/python/02_mutations_and_duplicates.py
+```
+
+See [examples/README.md](../../examples/README.md) for the full set.
+
 ## 2. Reconcile two small datasets
 
 ```python

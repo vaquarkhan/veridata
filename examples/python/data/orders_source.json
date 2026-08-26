@@ -1,0 +1,6 @@
+[
+  {"order_id": "1001", "line_id": "1", "amount": "10.00", "status": "shipped"},
+  {"order_id": "1001", "line_id": "2", "amount": "5.00", "status": "shipped"},
+  {"order_id": "1002", "line_id": "1", "amount": "20.00", "status": "pending"},
+  {"order_id": "1003", "line_id": "1", "amount": "30.00", "status": "shipped"}
+]

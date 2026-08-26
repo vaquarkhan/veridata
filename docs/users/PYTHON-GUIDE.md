@@ -163,6 +163,7 @@ Use the same algorithm in `reconcile(..., algorithm=...)` that you expect verifi
 
 ## See also
 
+- [Examples](../../examples/README.md) - runnable scripts under `examples/python/`
 - [Getting started](GETTING-STARTED.md)
 - [Concepts](CONCEPTS.md)
 - [Package README](../../python/README.md)

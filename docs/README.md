@@ -4,14 +4,16 @@ Guides for **users** (operators, data engineers, auditors) and **developers** (c
 
 | Audience | Start here |
 |----------|------------|
-| **Users** | [User guide](users/README.md) |
+| **Users** | [User guide](users/README.md) · [Why / when / who](users/WHY-WHEN-WHO.md) |
 | **Developers** | [Developer guide](developer/README.md) |
 | **Everyone** | [Problem and positioning](POSITIONING.md) |
 
 ## Quick links
 
 ### Users
+- [Why, when, and who](users/WHY-WHEN-WHO.md) - decision guide for adopters
 - [Getting started](users/GETTING-STARTED.md) - install, first reconcile, first verify
+- [Examples](../examples/README.md) - runnable Python scripts (pass/fail, mutations, policy)
 - [Python guide](users/PYTHON-GUIDE.md) - `veridata-recon` API
 - [CLI guide](users/CLI-GUIDE.md) - `veridata` binary commands
 - [Concepts](users/CONCEPTS.md) - boundaries, fingerprints, VRP, verdicts

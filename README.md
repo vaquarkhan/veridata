@@ -14,7 +14,7 @@
 
 **Verifiable Reconciliation Proofs (VRPs)** for data pipelines: cryptographically prove that a sink faithfully reflects a source over a defined boundary, with explicit evidence of drops, duplicates, and silent mutations.
 
-**Docs:** [Documentation hub](docs/README.md) · [Users](docs/users/README.md) · [Developers](docs/developer/README.md) · [Getting started](docs/users/GETTING-STARTED.md)
+**Docs:** [Documentation hub](docs/README.md) · [Why / when / who](docs/users/WHY-WHEN-WHO.md) · [Users](docs/users/README.md) · [Developers](docs/developer/README.md) · [Getting started](docs/users/GETTING-STARTED.md) · [Examples](examples/README.md)
 
 ---
 
@@ -185,7 +185,9 @@ cargo build -p veridata-cli --features cloud
 | Guide | Description |
 |-------|-------------|
 | [User guide](docs/users/README.md) | Overview and path picker |
+| [Why, when, and who](docs/users/WHY-WHEN-WHO.md) | Decision guide for adopters |
 | [Getting started](docs/users/GETTING-STARTED.md) | Install, first reconcile, CI gate |
+| [Examples](examples/README.md) | Runnable Python scripts + sample JSON |
 | [Python guide](docs/users/PYTHON-GUIDE.md) | `veridata-recon` API in depth |
 | [CLI guide](docs/users/CLI-GUIDE.md) | `init` / `reconcile` / `verify` / `report` / `doctor` |
 | [Concepts](docs/users/CONCEPTS.md) | Boundaries, fingerprints, salt, verdicts |
