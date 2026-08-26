@@ -12,13 +12,73 @@
 
 **Author:** [Vaquar Khan](https://github.com/vaquarkhan)
 
-**Verifiable Reconciliation Proofs (VRPs)** - signed, tamper-evident, independently verifiable receipts proving that, over a defined boundary, a data sink faithfully reflects a data source, with explicit detection of dropped, duplicated, and silently mutated records.
+**Verifiable Reconciliation Proofs (VRPs)** for data pipelines: cryptographically prove that a sink faithfully reflects a source over a defined boundary, with explicit evidence of drops, duplicates, and silent mutations.
 
-> Not consumer-viral downloads: enterprise depth. Critical pipelines emit proofs auditors can verify offline.
+---
+
+## The problem this library fixes
+
+Most data pipelines only tell you whether the **job crashed**. They do **not** tell you whether the **data** is correct.
+
+When a Kafka topic, CDC stream, or batch export lands in Iceberg, BigQuery, or a warehouse:
+
+| Failure mode | What happens | Typical monitoring |
+|--------------|--------------|--------------------|
+| **Drop** | Rows never arrive | Often invisible if counts are approximate |
+| **Duplicate** | Rows appear twice | May look like "more data" / success |
+| **Mutation** | A field changes quietly (amount, status, key) | Schema still valid; job still green |
+
+Those faults flow into **dashboards, risk reports, and ML features**. By the time someone notices, the blast radius is already large - especially in regulated or financial systems.
 
 <p align="center">
-  <img src="docs/assets/silent-corruption-vs-vrp.png" alt="Without VRP silent corruption reaches dashboards; with Veridata a verification gate catches drops and mutations" width="820">
+  <img src="docs/assets/problem-silent-corruption.png" alt="Silent corruption: green pipeline job still delivers dropped, duplicated, or mutated rows into dashboards" width="820">
 </p>
+
+### Why row counts and "green jobs" are not enough
+
+- A **green Spark/Flink job** only means the process exited successfully.
+- A **row-count check** can pass when 100 rows left the source and 100 *different* rows arrived in the sink.
+- A **schema check** can pass when `amount` changed from `10.00` to `10.01`.
+- Teams across source and sink often **cannot share raw records** (PII, contracts, network boundaries), so they cannot eyeball equality.
+
+**The missing piece:** an independently verifiable receipt that says "over this boundary, source and sink match under this policy" - or exactly *how* they do not.
+
+---
+
+## What Veridata does
+
+Veridata produces a **signed VRP** (Verifiable Reconciliation Proof):
+
+1. **Fingerprint** each record with salted hashes (raw values never appear in the proof).
+2. **Reconcile** source vs sink as a multiset (match / drop / dup / mutation).
+3. **Commit** to Merkle roots + counts for source, sink, and matched sets.
+4. **Sign** the proof (Ed25519) so a third party can verify it offline with only the public key.
+5. Emit a clear **verdict**: `PASS`, `FAIL`, or `UNVERIFIED`.
+
+<p align="center">
+  <img src="docs/assets/solution-vrp-fix.png" alt="Veridata reconciles source and sink fingerprints into a signed VRP, then offline verify PASS or FAIL" width="820">
+</p>
+
+### Problems this library is built to solve
+
+| You need to... | Veridata helps by... |
+|----------------|----------------------|
+| Catch **silent** pipeline corruption | Detecting drops, duplicates, and content mutations over a boundary |
+| Prove integrity to **auditors / other teams** | Shipping a signed proof anyone can verify offline |
+| Avoid sharing **raw PII** | Putting only salted hashes and positions in the VRP |
+| Gate **CI / promote-to-prod** | `verify --check` / library verify returning FAIL on tamper or mismatch |
+| Compare **different systems** (e.g. Kafka vs Iceberg) | Using the same fingerprint + reconcile engine behind connectors |
+
+### What it does *not* do
+
+- It does **not** auto-replay missing data or write to a DLQ (your orchestrator does that).
+- It does **not** replace monitoring tools; it adds a **cryptographic integrity gate**.
+
+<p align="center">
+  <img src="docs/assets/silent-corruption-vs-vrp.png" alt="Without VRP corrupted data reaches dashboards; with Veridata a verification gate blocks bad promotes" width="820">
+</p>
+
+---
 
 ## Install (PyPI)
 
@@ -44,11 +104,21 @@ result = vr.reconcile(
 print(result["verdict"])  # PASS
 ```
 
-## How a VRP works
+## How a VRP works (end-to-end)
 
 <p align="center">
   <img src="docs/assets/vrp-pipeline-flow.png" alt="Source and sink fingerprints feed reconcile, produce a signed VRP, then offline verify PASS or FAIL" width="820">
 </p>
+
+Given a **boundary** (offset range, time window, or batch id), a VRP commits to:
+
+1. **Source commitment** - count + Merkle root of source fingerprints
+2. **Sink commitment** - count + Merkle root of sink fingerprints
+3. **Reconciliation evidence** - matched multiset, missing (drops), duplicated, mutated records
+4. **Policy verdict** - PASS, FAIL, or UNVERIFIED
+5. **Signature** - Ed25519 over canonical document bytes
+
+Proofs contain **only salted hashes** - never raw field values or identities.
 
 ## Features
 
@@ -57,7 +127,6 @@ print(result["verdict"])  # PASS
 - Deterministic reconcile: **drop**, **duplicate**, and **mutation** detection with multiset evidence
 - **Sorted Merkle** commitments + **Ed25519** signatures over canonical JSON (JCS)
 - Offline verifier: signature, commitments, Merkle inclusion proofs, policy verdict recompute
-- **Salted hashes only** in proofs - no raw field values or identities
 - Property tests, architecture gates, and **100% line-coverage** CI on `core` + `proof`
 
 ### CLI and integration
@@ -83,16 +152,6 @@ See [cloud examples](docs/connectors/CLOUD-EXAMPLES.md).
 ### Supply chain
 - Dependabot for Cargo, Python, and GitHub Actions
 - PyPI publish workflow (Trusted Publishing) on `python-v*` tags
-
-## What a VRP proves
-
-Given a **boundary** (offset range, time window, or batch id), a VRP commits to:
-
-1. **Source commitment** - count + Merkle root of source fingerprints
-2. **Sink commitment** - count + Merkle root of sink fingerprints
-3. **Reconciliation evidence** - matched multiset, missing (drops), duplicated, mutated records
-4. **Policy verdict** - PASS, FAIL, or UNVERIFIED
-5. **Signature** - Ed25519 over canonical document bytes
 
 ## What we do not ship
 
