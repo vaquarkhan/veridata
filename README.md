@@ -14,6 +14,8 @@
 
 **Verifiable Reconciliation Proofs (VRPs)** for data pipelines: cryptographically prove that a sink faithfully reflects a source over a defined boundary, with explicit evidence of drops, duplicates, and silent mutations.
 
+**Docs:** [Documentation hub](docs/README.md) · [Users](docs/users/README.md) · [Developers](docs/developer/README.md) · [Getting started](docs/users/GETTING-STARTED.md)
+
 ---
 
 ## The problem this library fixes
@@ -176,15 +178,42 @@ cargo build -p veridata-cli --features cloud
 
 ## Documentation
 
-- [Positioning (honest claims)](docs/POSITIONING.md)
-- [Project status](docs/developer/PROJECT-STATUS.md)
-- [VRP v0.1 specification](docs/spec/VRP-v0.1.md)
-- [Cloud connector examples](docs/connectors/CLOUD-EXAMPLES.md)
-- [Python package](python/README.md)
-- [Developer testing guide](docs/developer/TESTING.md)
-- [Conformance vectors](conformance/)
-- [Roadmap](docs/developer/ROADMAP.md)
-- [Contributing](CONTRIBUTING.md)
+**Hub:** [docs/README.md](docs/README.md)
+
+### For users (operators, data engineers, auditors)
+
+| Guide | Description |
+|-------|-------------|
+| [User guide](docs/users/README.md) | Overview and path picker |
+| [Getting started](docs/users/GETTING-STARTED.md) | Install, first reconcile, CI gate |
+| [Python guide](docs/users/PYTHON-GUIDE.md) | `veridata-recon` API in depth |
+| [CLI guide](docs/users/CLI-GUIDE.md) | `init` / `reconcile` / `verify` / `report` / `doctor` |
+| [Concepts](docs/users/CONCEPTS.md) | Boundaries, fingerprints, salt, verdicts |
+| [Cloud examples](docs/connectors/CLOUD-EXAMPLES.md) | AWS / GCP / Azure / Databricks configs |
+| [Python package README](python/README.md) | PyPI package summary |
+
+### For developers (contributors, connector authors)
+
+| Guide | Description |
+|-------|-------------|
+| [Developer guide](docs/developer/README.md) | Architecture, build, hooks, bindings |
+| [Testing and CI](docs/developer/TESTING.md) | Gates, coverage, Windows notes |
+| [Coverage checklist](docs/developer/COVERAGE-CHECKLIST.md) | 100% core + proof targets |
+| [Project status](docs/developer/PROJECT-STATUS.md) | Verified vs outstanding |
+| [Roadmap](docs/developer/ROADMAP.md) | P4/P5 backlog |
+| [Connectors / SPI](docs/connectors/README.md) | Connector layout |
+| [Contributing](CONTRIBUTING.md) | PR and commit rules |
+
+### Spec and design
+
+| Doc | Description |
+|-----|-------------|
+| [VRP v0.1 specification](docs/spec/VRP-v0.1.md) | Normative proof format |
+| [Positioning](docs/POSITIONING.md) | Honest claims vs oversell |
+| [Conformance vectors](conformance/) | Canonical PASS/FAIL fixtures |
+| [Changelog](CHANGELOG.md) | Release history |
+| [Benchmarks](BENCHMARKS.md) | Performance notes |
+| [Security](SECURITY.md) | Reporting and policy |
 
 ## License
 

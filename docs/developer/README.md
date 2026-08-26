@@ -1,35 +1,86 @@
-# Developer documentation
+# Developer guide
 
-| Guide | Description |
-|-------|-------------|
-| [../POSITIONING.md](../POSITIONING.md) | Enterprise narrative - honest claims vs oversell |
-| [PROJECT-STATUS.md](PROJECT-STATUS.md) | Verified vs CI-only vs outstanding work |
-| [ROADMAP.md](ROADMAP.md) | P4/P5 - cloud connectors, KMS SDKs, pushdown, publishing |
-| [TESTING.md](TESTING.md) | Run tests, CI gates, 100% coverage, Windows linker notes |
-| [COVERAGE-CHECKLIST.md](COVERAGE-CHECKLIST.md) | Per-module 100% coverage checklist |
-| [../connectors/README.md](../connectors/README.md) | Kafka → Iceberg SPI connectors |
-| [../../python/README.md](../../python/README.md) | PyPI package - `pip install veridata-recon` (published 0.1.1) |
+For **contributors**, connector authors, and anyone changing core / proof / CI.
 
-## Git hooks (no Cursor attribution)
+## Start here
 
-Before your first commit, install local hooks so commit messages and staged files cannot contain Cursor/agent footers:
+| Doc | When to read |
+|-----|----------------|
+| [TESTING.md](TESTING.md) | How to run tests, gates, coverage |
+| [COVERAGE-CHECKLIST.md](COVERAGE-CHECKLIST.md) | 100% line targets for core + proof |
+| [PROJECT-STATUS.md](PROJECT-STATUS.md) | What is verified vs outstanding |
+| [ROADMAP.md](ROADMAP.md) | P4/P5 remaining work |
+| [../../CONTRIBUTING.md](../../CONTRIBUTING.md) | PR expectations, hooks, style |
 
-```bash
-./scripts/install-git-hooks.sh        # Linux/macOS
-powershell -File scripts/install-git-hooks.ps1   # Windows
+## Architecture (short)
+
+```text
+veridata-core     pure reconcile / hash / canon (no I/O)
+veridata-proof    VRP build, sign, verify, JCS, CBOR
+veridata-spi      SourceConnector / SinkConnector traits
+connectors/*      Kafka, Iceberg, cloud connectors
+veridata-cli      operator binary
+python/           PyO3 bindings -> PyPI veridata-recon
 ```
 
-`CURSOR-BUILD-SPEC.md` is **gitignored** - keep it locally only; it is not pushed to the remote.
+Rules of thumb:
 
-**Author:** Vaquar Khan - see [AUTHORS](../../AUTHORS) and [Cargo.toml](../../Cargo.toml).
+- Connectors depend on `spi` + `core`, **not** on `proof`.
+- Spec ([VRP-v0.1.md](../spec/VRP-v0.1.md)) wins over code when they diverge - fix code or amend spec deliberately.
+- Never emit silent `PASS` when verification is incomplete - use `UNVERIFIED` with a reason.
 
-## One-liner for new contributors
+## Clone and build
 
 ```bash
-# No Rust linker? P0 only:
-pip install -e ./python
+git clone https://github.com/vaquarkhan/veridata.git
+cd veridata
+cargo build --workspace
+cargo test --workspace
 python conformance/validate_p0.py
-
-# Full gates (or use GitHub Actions CI on Ubuntu):
-cargo test --workspace && python conformance/validate_p0.py && ./scripts/run-coverage.sh
 ```
+
+Coverage (Ubuntu / WSL recommended on Windows):
+
+```bash
+./scripts/run-coverage.sh
+# or: powershell -File scripts/run-coverage.ps1
+```
+
+## Git hooks
+
+Install before committing (strips Cursor attribution footers):
+
+```bash
+./scripts/install-git-hooks.sh
+# Windows: powershell -File scripts/install-git-hooks.ps1
+```
+
+## Python bindings
+
+```bash
+cd python
+pip install maturin
+maturin develop
+pytest
+```
+
+Publish is via GitHub Actions on tags `python-v*` (see `.github/workflows/publish.yml`).
+
+## Connectors
+
+- [Connectors overview](../connectors/README.md)
+- [Cloud examples](../connectors/CLOUD-EXAMPLES.md)
+- ADRs: [ADR-001](../adr/ADR-001-language.md), [ADR-002](../adr/ADR-002-reference-path.md)
+
+## User-facing docs (also useful)
+
+If you change APIs or CLI flags, update:
+
+- [User guide](../users/README.md)
+- [Python guide](../users/PYTHON-GUIDE.md)
+- [CLI guide](../users/CLI-GUIDE.md)
+- [Getting started](../users/GETTING-STARTED.md)
+
+## Full docs index
+
+[Documentation hub](../README.md)
